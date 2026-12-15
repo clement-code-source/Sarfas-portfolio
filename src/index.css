@@ -1,13 +1,76 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ===== CSS Custom Properties from design.md ===== */
+:root {
+  /* Primary Colors */
+  --color-dark: #1C1B19;
+  --color-gold: #C9B99A;
+
+  /* Backgrounds */
+  --bg-primary: #1C1B19;
+  --bg-secondary: #252422;
+  --bg-tertiary: #2E2D2A;
+
+  /* Accent */
+  --accent: #C9B99A;
+  --accent-hover: #D8CCB3;
+  --accent-muted: rgba(201, 185, 154, 0.15);
+
+  /* Text */
+  --text-primary: #C9B99A;
+  --text-secondary: rgba(201, 185, 154, 0.75);
+  --text-muted: rgba(201, 185, 154, 0.45);
+
+  /* Surfaces */
+  --surface-glass: rgba(201, 185, 154, 0.06);
+  --border: rgba(201, 185, 154, 0.12);
+  --border-hover: rgba(201, 185, 154, 0.3);
+  --shadow: rgba(0, 0, 0, 0.4);
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 32px;
+  --space-xl: 64px;
+  --space-2xl: 96px;
+  --space-3xl: 128px;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Fraunces', serif;
+  font-optical-sizing: auto;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+::selection {
+  background: rgba(201, 185, 154, 0.3);
+  color: #C9B99A;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity 0.25s ease;
+}
+
+a:hover {
+  opacity: 0.75;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
 }
