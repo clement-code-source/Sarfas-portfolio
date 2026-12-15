@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import './Contact.css';
 
 const EMAIL = 'sarfaspp31@gmail.com';
-const INSTAGRAM = 'sarf.x.art';
+const INSTAGRAM = 'sar_faz3';
 
 export default function Contact() {
   const [opened, setOpened] = useState(false);
