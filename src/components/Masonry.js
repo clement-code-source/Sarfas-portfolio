@@ -926,6 +926,7 @@ const Masonry = ({
                 src={item.img}
                 alt={item.alt ?? item.title ?? ''}
                 draggable={false}
+                loading="lazy"
                 decoding="async"
                 data-loaded={loaded.current.has(id) ? '' : undefined}
                 ref={image => {

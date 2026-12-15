@@ -1,91 +1,43 @@
-.experience__container {
-  max-width: 900px;
-  margin: 0 auto;
+.experience__list {
+  margin-top: clamp(36px, 4.5vw, 64px);
+  border-bottom: 1px solid var(--line);
+  list-style: none;
 }
 
-.timeline {
-  margin-top: 48px;
-  position: relative;
-  padding-left: 40px;
+.experience__row {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: baseline;
+  gap: 8px 32px;
+  padding: clamp(20px, 2.4vw, 34px) 0;
+  border-top: 1px solid var(--line);
 }
 
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 15px;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: var(--border);
+.experience__years {
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
 }
 
-.timeline__item {
-  position: relative;
-  margin-bottom: 32px;
-}
-
-.timeline__item:last-child {
-  margin-bottom: 0;
-}
-
-.timeline__marker {
-  position: absolute;
-  left: -33px;
-  top: 28px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 3px solid var(--bg-primary);
-  z-index: 1;
-}
-
-.timeline__content {
-  padding: 28px 32px;
-}
-
-.timeline__year {
-  font-size: 0.8rem;
+.experience__place {
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3.4vw, 2.9rem);
   font-weight: 500;
-  color: var(--accent);
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--fg);
 }
 
-.timeline__role {
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-top: 8px;
-  margin-bottom: 4px;
+.experience__role {
+  font-size: 1.15rem;
 }
 
-.timeline__company {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  margin-bottom: 12px;
-}
-
-.timeline__description {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  line-height: 1.7;
-}
-
-@media (max-width: 768px) {
-  .timeline {
-    padding-left: 30px;
+@media (max-width: 767px) {
+  .experience__row {
+    grid-template-columns: 5.5em 1fr;
   }
 
-  .timeline::before {
-    left: 10px;
-  }
-
-  .timeline__marker {
-    left: -27px;
-  }
-
-  .timeline__content {
-    padding: 20px 24px;
+  .experience__role {
+    grid-column: 2;
   }
 }

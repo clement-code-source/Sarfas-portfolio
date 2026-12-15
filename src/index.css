@@ -1,76 +1,95 @@
-/* ===== CSS Custom Properties from design.md ===== */
 :root {
-  /* Primary Colors */
-  --color-dark: #1C1B19;
-  --color-gold: #C9B99A;
+  --beige: #ebddc7;
+  --beige-light: #f5ecdd;
+  --sand: #dcc7a8;
+  --burgundy: #5c1226;
+  --burgundy-deep: #3b0a18;
+  --ink: #2d0d15;
 
-  /* Backgrounds */
-  --bg-primary: #1C1B19;
-  --bg-secondary: #252422;
-  --bg-tertiary: #2E2D2A;
+  /* Roles. Sections on burgundy swap these with .on-burgundy */
+  --bg: var(--beige);
+  --fg: var(--burgundy);
+  --body: var(--ink);
+  --muted: #744049;
+  --line: rgba(92, 18, 38, 0.22);
+  --focus: var(--burgundy);
 
-  /* Accent */
-  --accent: #C9B99A;
-  --accent-hover: #D8CCB3;
-  --accent-muted: rgba(201, 185, 154, 0.15);
+  --display: 'Fraunces', Georgia, serif;
+  --sans: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
 
-  /* Text */
-  --text-primary: #C9B99A;
-  --text-secondary: rgba(201, 185, 154, 0.75);
-  --text-muted: rgba(201, 185, 154, 0.45);
-
-  /* Surfaces */
-  --surface-glass: rgba(201, 185, 154, 0.06);
-  --border: rgba(201, 185, 154, 0.12);
-  --border-hover: rgba(201, 185, 154, 0.3);
-  --shadow: rgba(0, 0, 0, 0.4);
-
-  /* Spacing */
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 16px;
-  --space-lg: 32px;
-  --space-xl: 64px;
-  --space-2xl: 96px;
-  --space-3xl: 128px;
+  --nav-h: 68px;
+  --gutter: clamp(20px, 5vw, 80px);
+  --section: clamp(88px, 11vw, 168px);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-* {
+.on-burgundy {
+  --bg: var(--burgundy);
+  --fg: var(--beige-light);
+  --body: #f1e2cd;
+  --muted: #d9bda4;
+  --line: rgba(245, 236, 221, 0.24);
+  --focus: var(--beige-light);
+  color: var(--body);
+}
+
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  font-family: 'Fraunces', serif;
-  font-optical-sizing: auto;
-  color: var(--text-primary);
-  background-color: var(--bg-primary);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
   line-height: 1.6;
-}
-
-::selection {
-  background: rgba(201, 185, 154, 0.3);
-  color: #C9B99A;
+  color: var(--body);
+  background: var(--beige);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--accent);
-  text-decoration: none;
-  transition: opacity 0.25s ease;
+  color: inherit;
 }
 
-a:hover {
-  opacity: 0.75;
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
 }
 
-img {
+img,
+canvas {
+  display: block;
   max-width: 100%;
-  height: auto;
+}
+
+::selection {
+  background: var(--burgundy);
+  color: var(--beige-light);
+}
+
+.on-burgundy ::selection {
+  background: var(--sand);
+  color: var(--burgundy-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

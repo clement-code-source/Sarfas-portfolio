@@ -273,3 +273,44 @@
   top: calc(50% - 22px);
   right: 16px;
 }
+
+/* Theme */
+.masonry__media {
+  background: var(--sand);
+}
+
+.masonry__caption {
+  padding: 56px 18px 16px;
+  color: var(--beige-light);
+  background: linear-gradient(transparent, rgba(59, 10, 24, 0.94) 62%);
+}
+
+.masonry__title {
+  font-size: 17px;
+}
+
+.masonry__text {
+  font-size: 15px;
+  opacity: 1;
+}
+
+.masonry-lightbox__backdrop {
+  background: rgba(45, 10, 20, 0.96);
+}
+
+.masonry-lightbox__caption {
+  font-size: 16px;
+}
+
+.masonry-lightbox__muted {
+  opacity: 0.8;
+}
+
+.masonry-lightbox__button,
+.masonry-lightbox__button:hover {
+  background: var(--burgundy);
+}
+
+.masonry-lightbox__button:hover {
+  box-shadow: inset 0 0 0 2px var(--beige-light);
+}

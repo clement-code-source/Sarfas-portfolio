@@ -1,0 +1,219 @@
+.hero {
+  position: relative;
+  /* The extra 45vh keeps the stage in view while the animation plays */
+  height: 145vh;
+  height: calc(100svh + 45vh);
+  background: var(--burgundy);
+}
+
+.hero__stage {
+  --open: 0;
+  --arch-h: min(76vh, 62vw);
+  --arch-h: min(76svh, 62vw);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--beige);
+}
+
+.hero__panel {
+  --shut: calc(1 - var(--open));
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--burgundy);
+  pointer-events: none;
+  clip-path: inset(
+    calc(var(--panel-top, 0px) * var(--shut)) calc(var(--panel-right, 0px) * var(--shut))
+    calc(var(--panel-bottom, 0px) * var(--shut)) calc(var(--panel-left, 0px) * var(--shut))
+    round calc(var(--panel-radius, 0px) * var(--shut)) calc(var(--panel-radius, 0px) * var(--shut)) 0 0
+  );
+}
+
+.hero__arch {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: var(--arch-h);
+  aspect-ratio: 900 / 1162;
+  transform: translateX(-50%);
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+  background: linear-gradient(#f4e6cd 60%, var(--burgundy) 97%);
+}
+
+.hero__portrait {
+  position: absolute;
+  top: 5%;
+  left: -4%;
+  width: 106%;
+  max-width: none;
+  height: auto;
+  transform-origin: 50% 22%;
+}
+
+/* Fades the portrait into burgundy so the name stays readable over it */
+.hero__arch::after {
+  content: '';
+  position: absolute;
+  inset: 62% 0 0;
+  background: linear-gradient(rgba(92, 18, 38, 0), var(--burgundy) 94%);
+}
+
+/* Two copies, one under the panel and one inside it, so the name changes
+   colour exactly where the panel's edge passes over it. */
+.hero__name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.02em;
+  font-family: var(--display);
+  font-size: min(19vw, 31vh);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--fg);
+}
+
+.hero__intro {
+  position: absolute;
+  z-index: 1;
+  top: 24%;
+}
+
+.hero__intro--hello {
+  left: var(--gutter);
+}
+
+.hero__intro--role {
+  right: var(--gutter);
+  width: min(290px, calc(50vw - var(--arch-h) * 0.39 - var(--gutter) - 28px));
+}
+
+.hero__hello {
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 5vw, 4.75rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+
+.hero__role {
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  line-height: 1.45;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.hero__side {
+  position: absolute;
+  top: 24%;
+  width: calc(50vw - var(--arch-h) * 0.39 - var(--gutter) - 28px);
+  list-style: none;
+}
+
+.hero__side--left {
+  left: var(--gutter);
+  max-width: 340px;
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 3.4vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+
+.hero__side--right {
+  right: var(--gutter);
+  max-width: 290px;
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+}
+
+.hero__side--right li {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.hero__side--right li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 767px) {
+  .hero__stage {
+    --arch-h: min(54svh, 100vw);
+  }
+
+  .hero__arch {
+    bottom: auto;
+    top: calc(var(--nav-h) + 62px);
+  }
+
+  .hero__name {
+    bottom: auto;
+    top: calc(var(--nav-h) + 62px + var(--arch-h) - 0.84em);
+    font-size: 25vw;
+  }
+
+  .hero__intro--hello {
+    top: calc(var(--nav-h) + 8px);
+    right: var(--gutter);
+    text-align: center;
+  }
+
+  .hero__hello {
+    font-size: 2.2rem;
+  }
+
+  .hero__intro--role,
+  .hero__side {
+    top: calc(var(--nav-h) + 62px + var(--arch-h) + 8.5vw);
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+    max-width: none;
+    text-align: center;
+  }
+
+  .hero__actions {
+    flex-wrap: nowrap;
+    justify-content: center;
+    margin-top: 16px;
+  }
+
+  .hero__actions .btn {
+    padding-inline: 20px;
+  }
+
+  .hero__side--left {
+    top: calc(var(--nav-h) + 10px);
+    font-size: 1.65rem;
+  }
+
+  .hero__side--right li {
+    padding: 8px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    height: auto;
+  }
+
+  .hero__stage {
+    position: relative;
+  }
+
+  .hero__side {
+    display: none;
+  }
+}

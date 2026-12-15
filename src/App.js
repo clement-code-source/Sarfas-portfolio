@@ -1,39 +1,31 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import Navbar from './components/Navbar';
-import HeroCanvas from './components/HeroCanvas';
+import Hero from './components/Hero';
 import About from './components/About';
-import Skills from './components/Skills';
 import Projects from './components/Projects';
+import Skills from './components/Skills';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import useReveals from './useReveals';
 import './App.css';
 
-function App() {
-  useEffect(() => {
-    // Initialize AOS (loaded via CDN in index.html)
-    if (window.AOS) {
-      window.AOS.init({
-        duration: 800,
-        easing: 'ease-out-cubic',
-        once: true,
-        offset: 80,
-      });
-    }
-  }, []);
+export default function App() {
+  useReveals();
 
   return (
-    <div className="App">
+    <>
+      <a href="#about" className="skip-link">Skip to content</a>
       <Navbar />
-      <HeroCanvas />
-      <About />
-      <Skills />
-      <Projects />
-      <Experience />
-      <Contact />
+      <main>
+        <Hero />
+        <About />
+        <Projects />
+        <Skills />
+        <Experience />
+        <Contact />
+      </main>
       <Footer />
-    </div>
+    </>
   );
 }
-
-export default App;

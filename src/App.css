@@ -1,177 +1,78 @@
-/* ===== App.css — Global Component Styles ===== */
-
-/* ---------- Shared Section Styles ---------- */
 .section {
-  padding: var(--space-3xl) 24px;
   position: relative;
-  overflow: hidden;
+  padding: var(--section) var(--gutter);
+  background: var(--bg);
+  color: var(--body);
 }
 
-.section--alt {
-  background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
-}
-
-.section__label {
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--accent);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 12px;
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
 }
 
 .section__title {
-  font-size: 2.8rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  line-height: 1.15;
-  margin-bottom: 16px;
-}
-
-.center {
-  text-align: center;
-}
-
-.section--alt .section__label,
-.section--alt .section__title {
-  text-align: center;
-}
-
-/* ---------- Divider ---------- */
-.divider {
-  width: 50px;
-  height: 2px;
-  background: var(--accent);
-  margin: 0 0 24px 0;
-}
-
-.divider.center {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* ---------- Gradient Text ---------- */
-.gradient-text {
-  background: linear-gradient(135deg, #C9B99A, #D8CCB3, #B8A687);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ---------- Card (Glassmorphism) ---------- */
-.card {
-  background: var(--surface-glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 32px;
-  box-shadow: 0 8px 32px var(--shadow);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-hover);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
-}
-
-/* ---------- Buttons ---------- */
-.btn-primary {
-  display: inline-block;
-  background: var(--accent);
-  color: var(--bg-primary);
-  font-family: 'Fraunces', serif;
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 6.4vw, 5.5rem);
   font-weight: 600;
-  font-size: 0.95rem;
-  padding: 14px 32px;
-  border-radius: 12px;
-  border: none;
-  cursor: pointer;
-  text-decoration: none;
-  text-align: center;
-  transition: background 0.25s ease, transform 0.2s ease;
-  letter-spacing: 0.3px;
+  line-height: 1;
+  letter-spacing: -0.012em;
+  color: var(--fg);
+  text-wrap: balance;
 }
 
-.btn-primary:hover {
-  background: var(--accent-hover);
-  transform: translateY(-2px);
-  opacity: 1;
-}
-
-.btn-outline {
-  display: inline-block;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 11px 26px;
+  border: 1.5px solid var(--fg);
+  border-radius: 999px;
   background: transparent;
-  color: var(--accent);
-  border: 1.5px solid var(--accent);
-  padding: 13px 30px;
-  border-radius: 12px;
-  font-family: 'Fraunces', serif;
-  font-weight: 500;
-  font-size: 0.95rem;
-  cursor: pointer;
+  color: var(--fg);
+  font-weight: 600;
+  line-height: 1.2;
   text-decoration: none;
-  text-align: center;
-  transition: all 0.25s ease;
-  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.btn-outline:hover {
-  background: var(--accent);
-  color: var(--bg-primary);
+.btn--solid,
+.btn:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.btn--solid:hover {
+  background: transparent;
+  color: var(--fg);
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1200;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--burgundy);
+  color: var(--beige-light);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Scroll reveals. Only hidden once JS has confirmed it can show them again. */
+.reveals-on [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.9s var(--ease);
+}
+
+.reveals-on [data-reveal].is-visible {
   opacity: 1;
-}
-
-.btn-sm {
-  padding: 8px 18px;
-  font-size: 0.8rem;
-  border-radius: 8px;
-}
-
-/* ---------- Tag ---------- */
-.tag {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--accent);
-  background: var(--accent-muted);
-  padding: 4px 12px;
-  border-radius: 6px;
-  letter-spacing: 0.5px;
-}
-
-/* ---------- Decorative Blobs ---------- */
-.blob {
-  position: absolute;
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(201, 185, 154, 0.06), transparent 70%);
-  border-radius: 50%;
-  filter: blur(60px);
-  z-index: -1;
-  pointer-events: none;
-  animation: float 8s ease-in-out infinite;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-30px) rotate(5deg); }
-}
-
-/* ---------- Responsive Typography ---------- */
-@media (max-width: 768px) {
-  .section {
-    padding: var(--space-xl) 20px;
-  }
-
-  .section__title {
-    font-size: 2rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .section__title {
-    font-size: 1.75rem;
-  }
+  transform: none;
 }

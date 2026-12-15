@@ -1,79 +1,86 @@
-import React, { useEffect, useRef } from 'react';
-import SpotlightCard from './SpotlightCard';
+import React, { useLayoutEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './About.css';
 
+gsap.registerPlugin(ScrollTrigger);
+
+const statement =
+  'I’m a designer who genuinely loves what I do. For the past few years, I’ve been helping brands bring their ideas to life through visuals that actually speak.';
+
+const brands = [
+  'ABC Group', 'Bebeto Solutions', 'Granitogres', 'Majlis Restaurant', 'Vdad Holidays',
+  'Abcademy', 'Travelogue International', 'ABC Emporio', 'ABC Experia', 'The Campaigner',
+  'ABC My Home', 'Azyan Digital Marketing', 'ARP Wedding Company', 'Aneikas Perfumes',
+];
+
 export default function About() {
-  const aboutRef = useRef(null);
+  const statementRef = useRef(null);
 
-  useEffect(() => {
-    const section = aboutRef.current;
-    if (!section) return undefined;
+  // Words brighten as the statement is scrolled through
+  useLayoutEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.about__word',
+        { opacity: 0.28 },
+        {
+          opacity: 1,
+          ease: 'none',
+          stagger: 0.1,
+          scrollTrigger: { trigger: statementRef.current, start: 'top 80%', end: 'bottom 82%', scrub: 0.3 },
+        }
+      );
+    }, statementRef);
 
-    // Detect when the About section appears to blur the rest of the site's background
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && entry.intersectionRatio > 0.15) {
-            document.body.classList.add('about-active-blur');
-          } else if (!entry.isIntersecting || entry.intersectionRatio <= 0.05) {
-            document.body.classList.remove('about-active-blur');
-          }
-        });
-      },
-      {
-        threshold: [0, 0.05, 0.15, 0.3, 0.5, 0.8],
-        rootMargin: '-5% 0px -5% 0px',
-      }
-    );
-
-    observer.observe(section);
+    // Trigger positions are measured once, so re-measure whenever the page
+    // changes height (fonts loading, the gallery expanding, live edits).
+    let timer;
+    let height = document.body.offsetHeight;
+    const observer = new ResizeObserver(() => {
+      if (document.body.offsetHeight === height) return;
+      height = document.body.offsetHeight;
+      clearTimeout(timer);
+      timer = setTimeout(() => ScrollTrigger.refresh(), 150);
+    });
+    observer.observe(document.body);
 
     return () => {
+      clearTimeout(timer);
       observer.disconnect();
-      document.body.classList.remove('about-active-blur');
+      ctx.revert();
     };
   }, []);
 
-  const handleScrollToContact = () => {
-    const contactEl = document.getElementById('contact');
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
-    <section className="about section" id="about" ref={aboutRef}>
-      <div className="about__backdrop-blur" aria-hidden="true" />
-      <div className="about__container" data-aos="fade-up" data-aos-duration="900" data-aos-easing="ease-out-cubic">
-        <SpotlightCard
-          theme="dark"
-          spotlightColor="#ffffff"
-          intensity={0.15}
-          spotlightSize={280}
-          softness={0.7}
-          shape="circle"
-          borderGlow={0.6}
-          proximity={80}
-          smoothing={0.3}
-          grain={0}
-          ambient={false}
-          flare
-          className="about__spotlight-card"
-        >
-          <p className="about__card-text">
-            a designer who genuinely loves what I do. For the past few years, I’ve been helping brands bring their ideas to life through visuals that actually speak.
+    <section className="about section on-burgundy" id="about">
+      <div className="container">
+        <h2 className="about__statement" ref={statementRef}>
+          {statement.split(' ').map((word, i) => (
+            <React.Fragment key={i}>
+              <span className="about__word">{word}</span>{' '}
+            </React.Fragment>
+          ))}
+        </h2>
+        <div className="about__more" data-reveal>
+          <p>
+            I enjoy the little details: choosing the right font, playing with layout, finding the
+            perfect balance. Whether it’s a logo, a poster, or a full brand identity, I put my heart
+            into it.
           </p>
-          <p className="about__card-text">
-            I enjoy the little details choosing the right font, playing with layout, finding the perfect balance. Whether it’s a logo, a poster, or a full brand identity, I put my heart into it.
+          <p>
+            When I’m not designing, I’m probably exploring new styles, reworking old ideas, or just
+            soaking in inspiration from the world around me.
           </p>
-          <button
-            type="button"
-            className="spotlight-card__button"
-            onClick={handleScrollToContact}
-          >
-            Get in touch
-          </button>
-        </SpotlightCard>
+        </div>
+        <div className="about__brands" data-reveal>
+          <h3>Brands I’ve designed for</h3>
+          <ul>
+            {brands.map((brand) => (
+              <li key={brand}>{brand}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

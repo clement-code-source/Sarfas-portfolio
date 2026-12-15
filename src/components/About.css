@@ -1,152 +1,65 @@
-/* ===== About Section Styles with SpotlightCard & Ambient Background Blur ===== */
-
-.about.section {
-  position: relative;
-  min-height: 80vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-3xl) 24px;
-  overflow: hidden;
+/* Overlaps the hero by two pixels so no seam shows at fractional scroll positions */
+.about {
+  margin-top: -2px;
 }
 
-/* Ambient blur backdrop layer behind the SpotlightCard */
-.about__backdrop-blur {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  background: radial-gradient(circle at 50% 50%, rgba(201, 185, 154, 0.08) 0%, rgba(28, 27, 25, 0.9) 70%);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  opacity: 0;
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+.about__statement {
+  max-width: 20em;
+  font-family: var(--display);
+  font-size: clamp(2rem, 4.6vw, 4.1rem);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--fg);
 }
 
-body.about-active-blur .about__backdrop-blur {
-  opacity: 1;
+.about__more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 26em));
+  gap: 28px clamp(32px, 6vw, 88px);
+  margin-top: clamp(48px, 6vw, 88px);
+  font-size: 1.15rem;
 }
 
-.about__container {
-  max-width: 680px;
-  width: 100%;
-  margin: 0 auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  z-index: 2;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+.about__brands {
+  margin-top: clamp(72px, 9vw, 136px);
 }
 
-/* Spotlight Card Custom Styling */
-.about__spotlight-card {
-  width: 100%;
-  max-width: 620px;
-  padding: 3.5rem 3rem;
-  text-align: left;
-  border-radius: 1.75rem;
-  background-color: rgba(28, 27, 25, 0.85);
-  border: 1px solid rgba(201, 185, 154, 0.15);
-  box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  transition: box-shadow 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
+.about__brands h3 {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--muted);
 }
 
-.about__spotlight-card:hover {
-  border-color: rgba(201, 185, 154, 0.35);
-  box-shadow: 0 32px 72px -12px rgba(0, 0, 0, 0.85);
+.about__brands ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  column-gap: 32px;
+  margin-top: 18px;
+  list-style: none;
 }
 
-.about__card-text {
-  font-family: 'Fraunces', serif;
-  font-style: italic;
-  font-size: 1.18rem;
-  font-weight: 300;
-  line-height: 1.85;
-  color: var(--text-primary);
-  margin-bottom: 1.6rem;
-  letter-spacing: 0.15px;
+.about__brands li {
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  font-family: var(--display);
+  font-size: 1.35rem;
+  line-height: 1.3;
+  color: var(--fg);
 }
 
-.about__card-text:last-of-type {
-  margin-bottom: 2.25rem;
-}
-
-.about__spotlight-card .spotlight-card__button {
-  display: inline-block;
-  background: var(--accent);
-  color: var(--bg-primary);
-  font-family: 'Fraunces', serif;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 0.95rem;
-  padding: 12px 32px;
-  border-radius: 9999px;
-  border: none;
-  cursor: pointer;
-  letter-spacing: 0.3px;
-  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-  box-shadow: 0 4px 16px rgba(201, 185, 154, 0.25);
-}
-
-.about__spotlight-card .spotlight-card__button:hover {
-  background: var(--accent-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(201, 185, 154, 0.4);
-}
-
-.about__spotlight-card .spotlight-card__button:active {
-  transform: translateY(0);
-}
-
-/* ==========================================================================
-   Smooth Scrolling & Background Blur Effect for the Rest of the Site
-   When About section appears / is active:
-   ========================================================================== */
-.hero-canvas,
-.skills,
-.projects,
-.experience,
-.contact,
-.footer {
-  transition: filter 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: filter, opacity, transform;
-}
-
-body.about-active-blur .hero-canvas,
-body.about-active-blur .skills,
-body.about-active-blur .projects,
-body.about-active-blur .experience,
-body.about-active-blur .contact,
-body.about-active-blur .footer {
-  filter: blur(12px) brightness(0.6);
-  opacity: 0.35;
-  transform: scale(0.985);
-  pointer-events: none;
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .about.section {
-    min-height: 70vh;
-    padding: var(--space-2xl) 20px;
+@media (max-width: 767px) {
+  .about__more {
+    grid-template-columns: 1fr;
   }
 
-  .about__spotlight-card {
-    padding: 2.25rem 1.75rem;
+  .about__brands ul {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
   }
 
-  .about__card-text {
-    font-size: 1.05rem;
-    line-height: 1.75;
-    margin-bottom: 1.25rem;
-  }
-
-  .about__card-text:last-of-type {
-    margin-bottom: 1.75rem;
+  .about__brands li {
+    padding: 11px 0;
+    font-size: 1.1rem;
   }
 }
